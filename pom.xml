@@ -30,7 +30,7 @@
     <modules>
          <module>eurekaserver</module>
          <module>api-gateway</module>
-        <!-- <module>authentication-microservice</module> -->
+         <module>authentication-microservice</module>
         <!-- <module>user-microservice</module> -->
         <!-- <module>restaurant-microservice</module> -->
         <!-- <module>cart-microservice</module> -->
