@@ -1,6 +1,7 @@
 // service/impl/AuthServiceImpl.java
 package com.fooddelivery.authentication_microservice.service.impl;
 
+import com.fooddelivery.authentication_microservice.client.UserServiceClient;
 import com.fooddelivery.authentication_microservice.dto.AuthResponse;
 import com.fooddelivery.authentication_microservice.dto.LoginRequest;
 import com.fooddelivery.authentication_microservice.dto.RegisterRequest;
@@ -23,6 +24,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthUserRepository authUserRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final UserServiceClient userServiceClient;
 
     @Override
     @Transactional
@@ -42,6 +44,19 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         AuthUser savedUser = authUserRepository.save(newUser);
+        String derivedName = (request.fullName() != null && !request.fullName().isBlank())
+                ? request.fullName().trim()
+                : normalizedEmail.substring(0, normalizedEmail.indexOf('@'));
+
+        userServiceClient.createUserProfile(new UserServiceClient.CreateUserProfilePayload(
+                savedUser.getId(),
+                savedUser.getEmail(),
+                derivedName,
+                request.phoneNumber(),
+                request.address(),
+                request.city(),
+                request.pincode()
+        ));
         String token = jwtService.generateToken(savedUser);
 
         return AuthResponse.of(savedUser.getId(), savedUser.getEmail(), savedUser.getRole().name(), token);

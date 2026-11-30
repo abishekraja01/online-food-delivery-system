@@ -1,4 +1,3 @@
-// RegisterRequest.java
 package com.fooddelivery.authentication_microservice.dto;
 
 import com.fooddelivery.authentication_microservice.entity.Role;
@@ -15,5 +14,10 @@ public record RegisterRequest(
         @Size(min = 6, max = 100, message = "Password must be between 6 and 100 characters")
         String password,
 
-        Role role
+        Role role,
+        String fullName,
+        String phoneNumber,
+        String address,
+        String city,
+        String pincode
 ) {}
