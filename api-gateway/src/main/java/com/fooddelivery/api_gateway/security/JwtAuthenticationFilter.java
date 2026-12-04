@@ -82,15 +82,25 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         String method = request.getMethod();
 
-        if (path.startsWith("/api/auth/")
-                || path.startsWith("/actuator/")
+        if (path.startsWith("/api/auth")
                 || path.startsWith("/swagger-ui")
-                || path.startsWith("/v3/api-docs")) {
+                || path.startsWith("/v3/api-docs")
+                || path.startsWith("/webjars")
+                || path.startsWith("/actuator")) {
             return true;
         }
 
-        return HttpMethod.GET.matches(method)
-                && (path.startsWith("/api/restaurants") || path.startsWith("/api/menu"));
+        if ("GET".equalsIgnoreCase(method)) {
+            // Protected GET endpoints that require JWT validation and X-User-Id injection
+            if (path.equals("/api/restaurants/me") || path.equals("/api/delivery-agents/my-fleet")) {
+                return false;
+            }
+            return path.startsWith("/api/restaurants")
+                    || path.startsWith("/api/menu")
+                    || path.startsWith("/api/delivery-agents");
+        }
+
+        return false;
     }
 
     private HttpServletRequest wrapRequestWithUserHeaders(HttpServletRequest request, String userId, String role) {

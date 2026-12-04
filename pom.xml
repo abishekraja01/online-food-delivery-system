@@ -32,7 +32,7 @@
          <module>api-gateway</module>
          <module>authentication-microservice</module>
          <module>user-microservice</module>
-        <!-- <module>restaurant-microservice</module> -->
+         <module>restaurant-microservice</module>
         <!-- <module>cart-microservice</module> -->
         <!-- <module>order-transaction-microservice</module> -->
     </modules>

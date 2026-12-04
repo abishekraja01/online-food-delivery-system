@@ -15,9 +15,18 @@ public record RegisterRequest(
         String password,
 
         Role role,
-        String fullName,
+
+        // Shared contact & location fields
         String phoneNumber,
         String address,
         String city,
-        String pincode
+
+        // Customer-specific fields (routed to user-microservice)
+        String fullName,
+        String pincode,
+
+        // Restaurant-specific fields (routed to restaurant-microservice)
+        String restaurantName,
+        String description,
+        String cuisineType
 ) {}
